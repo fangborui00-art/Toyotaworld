@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Explore Toyota vehicle history, generations, engines and technology.">
+<title>TOYOTA WORLD | Global Encyclopedia</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --red:#eb0a1e;
+  --bg:#090909;
+  --panel:#151515;
+  --line:#292929;
+  --muted:#999;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Inter,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1250px;margin:auto;padding:0 22px}
+header{height:75px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:2px;color:white;text-decoration:none}
+.brand span{color:var(--red)}
+.edition{font-size:10px;color:var(--muted);letter-spacing:2px}
+.hero{padding:70px 0 45px}
+.eyebrow{font-size:11px;color:var(--red);font-weight:800;letter-spacing:3px}
+.hero h1{font-size:clamp(48px,9vw,88px);letter-spacing:-5px;line-height:1;margin:18px 0}
+.hero h1 span{color:var(--red)}
+.hero p{color:#aaa;line-height:1.8;max-width:520px}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:35px}
+.stats div{display:grid;gap:6px}
+.stats strong{font-size:22px}
+.stats small{font-size:9px;color:var(--muted);letter-spacing:1.5px}
+.toolbar{display:grid;grid-template-columns:1fr 170px 150px;gap:10px;margin-bottom:22px}
+input,select{width:100%;background:var(--panel);color:white;border:1px solid var(--line);border-radius:7px;padding:14px;min-width:0}
+input:focus,select:focus{outline:1px solid var(--red)}
+.tabs{display:flex;gap:25px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:24px}
+.tab{background:none;border:0;color:#888;padding:15px 0;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:1px}
+.tab.active{color:white;border-bottom:2px solid var(--red)}
+.tab span{color:var(--red)}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.car-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:.2s}
+.car-card:hover{border-color:#777;transform:translateY(-3px)}
+.car-art{height:155px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse,#383838,#171717 70%)}
+.car-art b{font-size:65px;filter:grayscale(1);opacity:.8}
+.car-art small{position:absolute;bottom:12px;left:14px;color:#aaa;font-size:9px;letter-spacing:2px}
+.card-info{padding:16px}
+.category{color:var(--red);font-size:9px;font-weight:800;letter-spacing:2px}
+.card-info h3{font-size:22px;margin:9px 0}
+.card-info p{font-size:12px;color:#aaa;line-height:1.7;min-height:60px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.btn{background:#222;color:white;border:1px solid var(--line);border-radius:5px;padding:10px;font-size:10px;font-weight:800}
+.primary{background:var(--red);border-color:var(--red)}
+.heart{margin-left:auto;font-size:16px}
+.heart.selected{color:var(--red)}
+.hidden{display:none!important}
+.empty{text-align:center;padding:55px 10px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;margin-top:20px}
+.back{background:none;border:0;color:var(--red);font-weight:800}
+.detail-hero{padding:28px 0}
+.detail-hero h2{font-size:clamp(38px,8vw,65px);margin:12px 0}
+.detail-hero p,.section p{color:#aaa;line-height:1.8}
+.section{border-top:1px solid var(--line);padding:20px 0}
+.section h3{font-size:12px;letter-spacing:1.5px}
+.generations{display:grid;gap:10px}
+.generation{background:#222;padding:14px;border-radius:6px}
+.generation strong{color:var(--red)}
+.generation p{margin-bottom:0}
+.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.compare-item{background:#222;padding:15px;border-radius:7px;overflow-wrap:anywhere}
+.compare-item p{font-size:12px;color:#aaa;line-height:1.7}
+footer{margin-top:70px;padding:30px 0;border-top:1px solid var(--line);font-size:11px;color:#777;line-height:1.8}
+footer strong{color:white;letter-spacing:2px}
+footer a{color:var(--red);text-decoration:none}
+@media(max-width:750px){
+ .app{padding:0 14px}
+ .hero{padding:48px 0 32px}
+ .hero h1{letter-spacing:-3px}
+ .toolbar{grid-template-columns:1fr 1fr}
+ .toolbar input{grid-column:1/-1}
+ .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .car-art{height:120px}
+ .car-art b{font-size:50px}
+ .card-info{padding:11px}
+ .card-info h3{font-size:18px}
+ .card-info p{font-size:11px}
+ .btn{padding:9px}
+ .compare-grid{grid-template-columns:1fr}
+ .stats{gap:22px}
+}
+@media(max-width:360px){.results{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<div class="app">
+<header>
+<a class="brand" href="#"><span>TOYOTA</span> WORLD</a>
+<span class="edition">V12 · FINAL EDITION</span>
+</header>
+
+<section class="hero">
+<div class="eyebrow">THE GLOBAL TOYOTA ENCYCLOPEDIA</div>
+<h1>Driven by <span>Legacy.</span></h1>
+<p>Discover Toyota's legendary vehicles, engineering, generations and innovations from around the world.</p>
+<div class="stats">
+<div><strong id="count">20</strong><small>MODEL FAMILIES</small></div>
+<div><strong>1935</strong><small>TOYOTA'S ROOTS</small></div>
+<div><strong>GLOBAL</strong><small>VEHICLE HISTORY</small></div>
+</div>
+</section>
+
+<main>
+<div class="toolbar">
+<input id="search" placeholder="Search models, engines, generations..." type="search">
+<select id="category">
+<option>All</option><option>Pickup</option><option>SUV</option>
+<option>Sedan</option><option>Sports</option><option>MPV</option>
+<option>Hybrid</option><option>Electric</option>
+</select>
+<select id="sort">
+<option value="az">Name: A–Z</option>
+<option value="za">Name: Z–A</option>
+<option value="old">Oldest origins</option>
+</select>
+</div>
+
+<nav class="tabs">
+<button class="tab active" data-view="all">ALL MODELS</button>
+<button class="tab" data-view="favorites">FAVORITES <span id="favCount">0</span></button>
+<button class="tab" data-view="compare">COMPARE <span id="compareCount">0</span></button>
+</nav>
+
+<div id="results" class="results"></div>
+<div id="empty" class="empty hidden">No matching Toyota models found.</div>
+
+<section id="details" class="panel hidden">
+<button id="back" class="back">← BACK TO MODELS</button>
+<div id="detailContent"></div>
+</section>
+
+<section id="comparePanel" class="panel hidden">
+<h2>Compare Toyota models</h2>
+<p style="color:#999">Select up to three models.</p>
+<div id="compareContent"></div>
+</section>
+</main>
+
+<footer>
+<strong>TOYOTA WORLD</strong>
+<p>Independent educational project. Not affiliated with Toyota Motor Corporation.</p>
+<a href="https://global.toyota/en/" target="_blank" rel="noopener">TOYOTA GLOBAL ↗</a>
+</footer>
+</div>
+
+<script>
+const cars=[
+["Hilux","Pickup",1968,"A globally recognized pickup designed for durability and work.","Petrol and diesel options, depending on market.","Rear-wheel drive or four-wheel drive.",[["N10","1968–1972","First generation"],["N20","1972–1978","Second generation"],["N30/N40","1978–1983","Third generation"],["N50/N60/N70","1983–1988","Fourth generation"],["N80/N90/N100/N110","1988–1997","Fifth generation"],["N140/N150/N160/N170","1997–2005","Sixth generation"],["AN10/AN20/AN30","2004–2015","Seventh generation"],["AN120/AN130","2015–present","Eighth generation"]]],
+["Supra","Sports",1978,"A legendary Toyota sports car with an inline-six and rear-wheel-drive heritage.","Inline-six engines across several generations.","Rear-wheel drive.",[["A40/A50","1978–1981","First generation"],["A60","1981–1986","Second generation"],["A70","1986–1993","Third generation"],["A80","1993–2002","Fourth generation"],["A90/A91","2019–present","Fifth generation GR Supra"]]],
+["Land Cruiser","SUV",1951,"A long-running off-road vehicle family known for durability.","Petrol and diesel engines, depending on series.","Four-wheel drive on many versions.",[["BJ","1951–1955","Early Land Cruiser"],["20 Series","1955–1960","Second series"],["40 Series","1960–1984","Classic off-road generation"],["55/56","1967–1980","Station wagon"],["60 Series","1980–1990","Comfort-focused wagon"],["80 Series","1989–1997","Full-size wagon"],["100 Series","1998–2007","Luxury-oriented generation"],["200 Series","2007–2021","Full-size generation"],["300 Series","2021–present","Modern flagship"]]],
+["Corolla","Sedan",1966,"One of Toyota's best-known compact car families.","Petrol and hybrid options; diesel in selected markets.","Mostly front-wheel drive.",[["E10","1966–1970","First generation"],["E20","1970–1974","Second generation"],["E30/E40/E50/E60","1974–1979","Third generation"],["E70","1979–1983","Fourth generation"],["E80","1983–1987","Fifth generation"],["E90","1987–1991","Sixth generation"],["E100","1991–1995","Seventh generation"],["E110","1995–2000","Eighth generation"],["E120/E130","2000–2006","Ninth generation"],["E140/E150","2006–2013","Tenth generation"],["E160/E170/E180","2012–2019","Eleventh generation"],["E210","2018–present","Twelfth generation"]]],
+["Camry","Hybrid",1982,"A mid-size Toyota sedan offered with petrol and hybrid powertrains.","Petrol and hybrid options.","Front-wheel drive; some versions offer all-wheel drive.",[["V10","1982–1986","First generation"],["V20","1986–1991","Second generation"],["XV10","1991–1996","Third generation"],["XV20","1996–2001","Fourth generation"],["XV30","2001–2006","Fifth generation"],["XV40","2006–2011","Sixth generation"],["XV50","2011–2017","Seventh generation"],["XV70","2017–2024","Eighth generation"],["XV80","2023–present","Ninth generation; market dependent"]]],
+["RAV4","SUV",1994,"A compact crossover that helped popularize the modern recreational SUV.","Petrol, hybrid and plug-in hybrid options.","Front-wheel drive or all-wheel drive.",[["XA10","1994–2000","First generation"],["XA20","2000–2005","Second generation"],["XA30","2005–2012","Third generation"],["XA40","2012–2018","Fourth generation"],["XA50","2018–present","Fifth generation"]]],
+["Prius","Hybrid",1997,"A pioneering Toyota hybrid passenger-car family.","Hybrid petrol-electric systems and plug-in hybrid versions.","Mostly front-wheel drive; selected AWD versions.",[["XW10","1997–2003","First generation"],["XW20","2003–2009","Second generation"],["XW30","2009–2015","Third generation"],["XW50","2015–2022","Fourth generation"],["XW60","2022–present","Fifth generation"]]],
+["GR86","Sports",2012,"A lightweight rear-wheel-drive sports coupe developed with Subaru.","Naturally aspirated flat-four petrol engines.","Rear-wheel drive.",[["ZN6","2012–2021","First generation Toyota 86"],["ZN8","2021–present","Second generation GR86"]]],
+["Fortuner","SUV",2004,"A body-on-frame SUV closely related to the Hilux platform.","Petrol and diesel options.","Rear-wheel drive or four-wheel drive.",[["AN50/AN60","2004–2015","First generation"],["AN150/AN160","2015–present","Second generation"]]],
+["Alphard","MPV",2002,"A premium multi-purpose vehicle designed around passenger comfort.","Petrol and hybrid powertrains.","Front-wheel drive or all-wheel drive in selected markets.",[["AH10","2002–2008","First generation"],["AH20","2008–2015","Second generation"],["AH30","2015–2023","Third generation"],["AH40","2023–present","Fourth generation"]]],
+["Yaris","Sedan",1999,"A global compact-car family with hatchback and sedan versions.","Petrol and hybrid options.","Primarily front-wheel drive.",[["XP10","1999–2005","First generation"],["XP90","2005–2011","Second generation"],["XP130","2010–2020","Third generation"],["XP210","2020–present","Fourth generation in selected markets"]]],
+["Century","Sedan",1967,"Toyota's flagship luxury nameplate focused on refined passenger comfort.","V8 petrol, V12 petrol in the second generation, and modern hybrid systems.","Varies by generation.",[["G20","1967–1997","First generation"],["G50","1997–2017","Second generation"],["G60","2018–present","Third generation"],["SUV","2023–present","Century SUV"]]],
+["Celica","Sports",1970,"A sporty Toyota coupe with a notable rally and performance history.","Various four-cylinder petrol engines.","Rear-wheel drive in early generations; front-wheel drive in later generations.",[["A20/A30","1970–1977","First generation"],["A40/A50","1977–1981","Second generation"],["A60","1981–1985","Third generation"],["T160","1985–1989","Fourth generation"],["T180","1989–1993","Fifth generation"],["T200","1993–1999","Sixth generation"],["T230","1999–2006","Seventh generation"]]],
+["MR2","Sports",1984,"A compact two-seat Toyota sports car with a mid-engine layout.","Four-cylinder petrol engines.","Rear-wheel drive.",[["W10","1984–1989","First generation"],["W20","1989–1999","Second generation"],["W30","1999–2007","Third generation"]]],
+["Crown","Sedan",1955,"A long-running nameplate evolved across luxury sedans and crossover body styles.","Petrol and hybrid powertrains.","Varies by generation and body style.",[["S10","1955–1962","First generation"],["S40","1962–1967","Second generation"],["S50","1967–1971","Third generation"],["S60/S70","1971–1974","Fourth generation"],["S80/S90/S100","1974–1979","Fifth generation"],["S110","1979–1983","Sixth generation"],["S120","1983–1987","Seventh generation"],["S130","1987–1999","Eighth generation"],["S150","1995–2001","Ninth generation"],["S170","1999–2007","Tenth generation"],["S180","2003–2008","Eleventh generation"],["S200","2008–2012","Twelfth generation"],["S210","2012–2018","Thirteenth generation"],["S220","2018–2022","Fourteenth generation"],["S230","2022–present","Modern Crown family"]]],
+["4Runner","SUV",1984,"A rugged body-on-frame SUV developed from Toyota's compact pickup platform.","Four-cylinder and V6 petrol engines across generations.","Rear-wheel drive or four-wheel drive.",[["N60","1984–1989","First generation"],["N120/N130","1989–1995","Second generation"],["N180","1995–2002","Third generation"],["N210","2002–2009","Fourth generation"],["N280","2009–2024","Fifth generation"],["N400","2024–present","Sixth generation"]]],
+["Innova","MPV",2004,"A Toyota MPV family popular in several Asian markets.","Petrol and diesel in earlier versions; hybrid options in newer versions.","Layout varies by generation.",[["AN40","2004–2015","First generation"],["AN140","2015–2022","Second generation"],["AG10","2022–present","Third generation Innova Zenix in Indonesia"]]],
+["Vios","Sedan",2002,"A compact sedan developed for several Asian and emerging markets.","Four-cylinder petrol engines; hybrid availability varies.","Front-wheel drive.",[["XP40","2002–2007","First generation"],["XP90","2007–2013","Second generation"],["XP150","2013–2022","Third generation"],["AC100","2022–present","Fourth generation"]]],
+["GR Yaris","Sports",2020,"A performance hatchback with motorsport engineering influences.","Turbocharged three-cylinder petrol engine.","GR-Four all-wheel-drive system.",[["GXPA16","2020–present","First generation GR Yaris"]]],
+["bZ4X","Electric",2022,"Toyota's battery-electric SUV developed on the e-TNGA platform.","Battery-electric motor system.","Front-wheel drive or all-wheel drive.",[["EA10","2022–present","First generation battery-electric SUV"]]]
+];
+
+const state={view:"all",favorites:[],compare:[]};
+const $=id=>document.getElementById(id);
+
+function esc(value){
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function render(){
+ const query=$("search").value.toLowerCase().trim();
+ const category=$("category").value;
+ const sort=$("sort").value;
+
+ let list=cars.filter(car=>{
+  const text=car.join(" ").toLowerCase();
+  return text.includes(query)&&
+   (category==="All"||car[1]===category)&&
+   (state.view!=="favorites"||state.favorites.includes(car[0]));
+ });
+ if(sort==="az")list.sort((a,b)=>a[0].localeCompare(b[0]));
+ if(sort==="za")list.sort((a,b)=>b[0].localeCompare(a[0]));
+ if(sort==="old")list.sort((a,b)=>a[2]-b[2]);
+
+ $("count").textContent=cars.length;
+ $("favCount").textContent=state.favorites.length;
+ $("compareCount").textContent=state.compare.length;
+
+ $("results").innerHTML=list.map(car=>`
+ <article class="car-card">
+  <div class="car-art"><b>🚘</b><small>TOYOTA · ${esc(car[1].toUpperCase())}</small></div>
+  <div class="card-info">
+   <span class="category">${esc(car[1].toUpperCase())}</span>
+   <h3>${esc(car[0])}</h3>
+   <p>${esc(car[3])}</p>
+   <div class="actions">
+    <button class="btn primary" data-open="${esc(car[0])}">EXPLORE</button>
+    <button class="btn" data-compare="${esc(car[0])}">${state.compare.includes(car[0])?"✓ ADDED":"COMPARE"}</button>
+    <button class="btn heart ${state.favorites.includes(car[0])?"selected":""}" data-fav="${esc(car[0])}">${state.favorites.includes(car[0])?"♥":"♡"}</button>
+   </div>
+  </div>
+ </article>`).join("");
+
+ $("empty").classList.toggle("hidden",list.length!==0);
+ $("results").classList.toggle("hidden",state.view==="compare");
+ $("comparePanel").classList.toggle("hidden",state.view!=="compare");
+ $("details").classList.add("hidden");
+ if(state.view==="compare")renderCompare();
+}
+function openCar(name){
+ const car=cars.find(c=>c[0]===name);
+ if(!car)return;
+ $("results").classList.add("hidden");
+ $("empty").classList.add("hidden");
+ $("comparePanel").classList.add("hidden");
+ $("details").classList.remove("hidden");
+
+ $("detailContent").innerHTML=`
+ <div class="detail-hero">
+  <span class="category">${esc(car[1].toUpperCase())} · ORIGIN ${car[2]}</span>
+  <h2>${esc(car[0])}</h2>
+  <p>${esc(car[3])}</p>
+  <a class="btn primary" href="https://global.toyota/en/mobility/toyota-brand/gallery/" target="_blank" rel="noopener">TOYOTA OFFICIAL GALLERY ↗</a>
+ </div>
+ <div class="section"><h3>ENGINE INFORMATION</h3><p>${esc(car[4])}</p></div>
+ <div class="section"><h3>DRIVETRAIN</h3><p>${esc(car[5])}</p></div>
+ <div class="section"><h3>GENERATION HISTORY</h3>
+  <div class="generations">${car[6].map(g=>`
+   <div class="generation"><strong>${esc(g[0])} · ${esc(g[1])}</strong><p>${esc(g[2])}</p></div>
+  `).join("")}</div>
+ </div>
+ <p style="color:#888;font-size:11px;line-height:1.7">Historical dates and technical descriptions are general overviews. Exact specifications vary by market, model year and grade.</p>`;
+}
+function renderCompare(){
+ const selected=cars.filter(c=>state.compare.includes(c[0]));
+ $("compareContent").innerHTML=selected.length?
+ `<div class="compare-grid">${selected.map(c=>`
+ <div class="compare-item">
+  <h3>${esc(c[0])}</h3>
+  <p><b>Category:</b> ${esc(c[1])}</p>
+  <p><b>Origin:</b> ${c[2]}</p>
+  <p><b>Engine:</b> ${esc(c[4])}</p>
+  <p><b>Drivetrain:</b> ${esc(c[5])}</p>
+  <p><b>Generations listed:</b> ${c[6].length}</p>
+  <button class="btn" data-remove="${esc(c[0])}">REMOVE</button>
+ </div>`).join("")}</div>`:
+ "<p>No models selected yet. Add models with the COMPARE button.</p>";
+}
+document.addEventListener("click",event=>{
+ const open=event.target.closest("[data-open]");
+ const fav=event.target.closest("[data-fav]");
+ const compare=event.target.closest("[data-compare]");
+ const remove=event.target.closest("[data-remove]");
+ const tab=event.target.closest("[data-view]");
+
+ if(open)openCar(open.dataset.open);
+ if(fav){
+  const name=fav.dataset.fav;
+  state.favorites=state.favorites.includes(name)?state.favorites.filter(x=>x!==name):[...state.favorites,name];
+  render();
+ }
+ if(compare){
+  const name=compare.dataset.compare;
+  if(state.compare.includes(name))state.compare=state.compare.filter(x=>x!==name);
+  else if(state.compare.length<3)state.compare.push(name);
+  else alert("You can compare up to three models.");
+  render();
+ }
+ if(remove){
+  state.compare=state.compare.filter(x=>x!==remove.dataset.remove);
+  renderCompare();
+  $("compareCount").textContent=state.compare.length;
+ }
+ if(tab){
+  state.view=tab.dataset.view;
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===tab));
+  render();
+ }
+});
+$("search").addEventListener("input",render);
+$("category").addEventListener("change",render);
+$("sort").addEventListener("change",render);
+$("back").addEventListener("click",render);
+render();
+</script>
+</body>
+</html>
